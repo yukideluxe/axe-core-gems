@@ -5,6 +5,7 @@
 This repository contains 6 packages/gems, which can be used for automated accessibility testing powered by [axe core][axe-core].
 
 The gems are as below:
+
 - [`axe-core-api`](./packages/axe-core-api/README.md)
 - [`axe-core-capybara`](./packages/axe-core-capybara/README.md)
 - [`axe-core-cucumber`](./packages/axe-core-cucumber/README.md)
@@ -14,19 +15,51 @@ The gems are as below:
 
 ## Getting Started
 
-Using `axe-core-gems` is a 2 step process.
-- Choosing and configuring a webdriver (Capybara, Watir or Selenium)
-- Choose a testing framework (RSpec or Cucumber)
+### Framework-Specific Integration
+
+For RSpec or Cucumber users, use the framework-specific gems:
+
+1. Choose a webdriver (Capybara, Watir, or Selenium)
+2. Choose your testing framework (RSpec or Cucumber)
 
 Then, add the respective gems to your application:
 
-Eg: 
-``` ruby
-gem install axe-core-selenium
-gem install axe-core-rspec
+```ruby
+# For RSpec + Capybara
+gem 'axe-core-rspec'
+gem 'axe-core-capybara'
+
+# For Cucumber + Watir
+gem 'axe-core-cucumber'
+gem 'axe-core-watir'
 ```
 
-Please refer to respective README for installation, usage & configuration notes.
+### Test Framework Agnostic Approach
+
+**For Minitest, Test::Unit, or other test frameworks**, use the low-level API directly:
+
+```ruby
+gem 'axe-core-api'
+gem 'axe-core-capybara'  # or axe-core-selenium or axe-core-watir
+```
+
+Then in your tests:
+
+```ruby
+require 'axe/core'
+require 'axe/api/run'
+
+def test_accessibility
+  visit '/some-page'
+
+  results = Axe::Core.new(page).call(Axe::API::Run.new)
+  assert results.passed?, results.failure_message
+end
+```
+
+See the [`axe-core-api` documentation](./packages/axe-core-api/README.md) for comprehensive examples with Minitest and other frameworks.
+
+Please refer to respective README for detailed installation, usage & configuration notes.
 
 ## Philosophy
 
